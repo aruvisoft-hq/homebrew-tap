@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Pin GitHub Actions versions (mitigates tag-moving supply-chain attacks).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:15"
+      timezone: America/Los_Angeles
+    cooldown:
+      default-days: 7
+    labels: [dependencies, ci]
+    commit-message:
+      prefix: "ci(deps)"
+      include: scope

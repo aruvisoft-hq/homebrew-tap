@@ -1,0 +1,6 @@
+# Gitleaks config: the default rules, nothing allowlisted.
+
+title = "aruvisoft homebrew-tap gitleaks config"
+
+[extend]
+useDefault = true

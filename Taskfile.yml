@@ -1,0 +1,66 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  # `task ci` is what GitHub Actions (.github/workflows/checks.yml) runs,
+  # on this Mac. The pre-push hook runs it. Unlike the single tasks, it
+  # fails when gitleaks is missing instead of skipping the check.
+  ci:
+    desc: Run everything CI runs (cask download + checksum check, brew style, secrets scan)
+    cmds:
+      - task: ci:tools
+      - task: verify
+      - task: style
+      - task: security:gitleaks
+
+  ci:tools:
+    desc: Fail if a tool that `task ci` needs is not installed
+    silent: true
+    cmds:
+      - |
+        if ! command -v gitleaks >/dev/null 2>&1; then
+          echo "task ci: missing tool: gitleaks"
+          echo "Install with: brew install gitleaks"
+          exit 1
+        fi
+
+  verify:
+    desc: Syntax-check each cask, download its file and compare the SHA-256
+    cmds:
+      - ./scripts/verify-casks.sh
+
+  style:
+    desc: brew style on the casks (advisory, never fails; skipped when brew is missing)
+    cmds:
+      - |
+        # Advisory for now: aruvisoft-jiggler.rb has one existing offence
+        # (Homebrew/OSDependsOn). Drop the `|| echo` to make it a gate once
+        # the casks are clean.
+        if command -v brew >/dev/null 2>&1; then
+          brew style Casks/*.rb || echo "brew style reported offences (advisory, not failing task ci)."
+        else
+          echo "brew not installed, skipping brew style."
+        fi
+
+  security:gitleaks:
+    desc: Secret scan (gitleaks), mirrors the CI `gitleaks` job
+    cmds:
+      - |
+        if command -v gitleaks >/dev/null 2>&1; then
+          gitleaks git --config .gitleaks.toml --no-banner .
+        else
+          echo "gitleaks not installed, skipping secret scan."
+          echo "Install via: brew install gitleaks"
+        fi
+
+  hooks:install:
+    desc: Use the repo's git hooks (.githooks, pre-push runs `task ci`)
+    cmds:
+      - git config core.hooksPath .githooks
+      - chmod +x .githooks/*
+      - cmd: 'echo "Git now runs the hooks in .githooks/. Undo with: git config --unset core.hooksPath"'
+        silent: true

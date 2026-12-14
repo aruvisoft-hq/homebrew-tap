@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Pre-push hook: runs `task ci`, the local copy of what GitHub
+# Actions runs, so a push that would fail there fails here first and
+# is caught before it reaches GitHub. Enable with:   task hooks:install
+#
+# It checks the working tree as it is now. To push without it (for
+# example a documentation-only change):   git push --no-verify
+
+set -euo pipefail
+
+# Nothing to check when the push only deletes refs.
+zero="0000000000000000000000000000000000000000"
+only_deletes=1
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  [ "$local_sha" = "$zero" ] || only_deletes=0
+done
+[ "$only_deletes" = 1 ] && exit 0
+
+cd "$(git rev-parse --show-toplevel)"
+
+if ! command -v task >/dev/null 2>&1; then
+  echo "(pre-push) 'task' is not installed, so the local gate cannot run." >&2
+  echo "Install it (brew install go-task) or push with --no-verify." >&2
+  exit 1
+fi
+
+exec task ci </dev/null
