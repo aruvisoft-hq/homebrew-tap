@@ -1,6 +1,6 @@
 cask "aruvisoft-ottu" do
-  version "1.0.0"
-  sha256 "939bbc39e2d6e488cccc71d19e788dfd6425e1a974a211532c25f6b3c79c1544"
+  version "1.0.1"
+  sha256 "79b20149eef76baa6a026370aa8f89079c106a663f994c4436e5635c0dbb2566"
 
   url "https://aruvisoft.in/assets/Ottu-#{version}.dmg"
   name "Ottu"
