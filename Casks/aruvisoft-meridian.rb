@@ -1,6 +1,6 @@
 cask "aruvisoft-meridian" do
-  version "1.0.1"
-  sha256 "d1305c9c1254ad32fb041d8af2606cafa4a7ebbf322b7303d5689478190251c0"
+  version "1.0.2"
+  sha256 "dca4d118e175ee8c7f33530f2c9a56e5cd51769e0fd5f700c35b43d9b2def974"
 
   url "https://aruvisoft.in/assets/Meridian-#{version}.dmg"
   name "Meridian"
