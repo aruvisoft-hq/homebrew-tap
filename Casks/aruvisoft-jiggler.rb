@@ -1,6 +1,6 @@
 cask "aruvisoft-jiggler" do
-  version "2.7.1"
-  sha256 "64835aab38975957339a25582d87792142907bc81aa585215047397ba57d19e4"
+  version "2.8.0"
+  sha256 "9d4bcccd20d9a6f62952f42d0d37cdedc332761f70a0264919b0ad69bd065181"
 
   url "https://aruvisoft.in/assets/Jiggler-#{version}.dmg"
   name "Jiggler"
