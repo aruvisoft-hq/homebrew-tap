@@ -9,6 +9,7 @@ Official Homebrew tap for [Aruvisoft](https://aruvisoft.in/) macOS apps.
 | `aruvisoft-jiggler` | Menu-bar app that keeps your Mac awake without fake mouse movement. |
 | `aruvisoft-ottu` | Menu-bar clipboard manager that keeps your secrets out of chat and AI apps. |
 | `aruvisoft-meridian` | Menu-bar world clock that plans meetings across time zones. |
+| `aruvisoft-thaavu` | Window switcher for ⌘Tab that puts your previous and likely next windows first. |
 
 Future apps will land here as they're released.
 
