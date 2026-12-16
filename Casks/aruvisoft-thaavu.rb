@@ -1,6 +1,6 @@
 cask "aruvisoft-thaavu" do
   version "1.0.0"
-  sha256 "cf7fa0905da3247127383b7be01363d4e995d86187ffc550ce7bd88ae257f153"
+  sha256 "998558f6de3ab99c7b866fe8cc5f26d89ce11f73824285bce6325a16b8fd14e8"
 
   url "https://aruvisoft.in/assets/Thaavu-#{version}.dmg"
   name "Thaavu"
