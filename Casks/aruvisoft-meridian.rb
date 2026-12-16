@@ -5,7 +5,7 @@ cask "aruvisoft-meridian" do
   url "https://aruvisoft.in/assets/Meridian-#{version}.dmg"
   name "Meridian"
   desc "World clock that plans meetings across time zones"
-  homepage "https://aruvisoft.in/#meridian"
+  homepage "https://aruvisoft.in/meridian"
 
   livecheck do
     url :homepage

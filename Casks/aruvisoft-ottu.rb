@@ -5,7 +5,7 @@ cask "aruvisoft-ottu" do
   url "https://aruvisoft.in/assets/Ottu-#{version}.dmg"
   name "Ottu"
   desc "Clipboard manager that keeps secrets out of chat and AI apps"
-  homepage "https://aruvisoft.in/#ottu"
+  homepage "https://aruvisoft.in/ottu"
 
   livecheck do
     url :homepage

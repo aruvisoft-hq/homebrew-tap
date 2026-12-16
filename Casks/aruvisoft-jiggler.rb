@@ -5,7 +5,7 @@ cask "aruvisoft-jiggler" do
   url "https://aruvisoft.in/assets/Jiggler-#{version}.dmg"
   name "Jiggler"
   desc "Prevents the system from sleeping without simulated mouse movement"
-  homepage "https://aruvisoft.in/#jiggler"
+  homepage "https://aruvisoft.in/jiggler"
 
   livecheck do
     url :homepage
